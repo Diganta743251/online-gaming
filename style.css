@@ -1,0 +1,82 @@
+:root {
+  --light: #f0d9b5;
+  --dark: #b58863;
+  --accent: #4f46e5;
+  --square-size: min(10vmin, 70px);
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 1rem;
+  background: linear-gradient(135deg,#f5f7fa 0%,#e2e6ec 100%);
+}
+#board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, var(--square-size));
+  grid-template-rows: repeat(8, var(--square-size));
+  border: 2px solid #333;
+  touch-action: manipulation;
+  box-shadow: 0 4px 10px rgba(0,0,0,.2);
+}
+.square {
+  width: var(--square-size);
+  height: var(--square-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--square-size) * 0.6);
+  cursor: pointer;
+  position: relative; /* needed so ::after indicator positions inside square */
+  user-select: none;
+}
+.square.light { background: var(--light); }
+.square.dark  { background: var(--dark); }
+#board.flipped { transform: rotate(180deg); }
+#board.flipped .square { transform: rotate(180deg); }
+.buttons button {
+  margin: 0.25rem 0;
+  padding: 0.4rem 0.8rem;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  width: 100%;transition:transform .2s, box-shadow .2s;
+}
+.buttons button:hover{background:#4338ca;box-shadow:0 3px 8px rgba(79,70,229,.3);transform:translateY(-1px);}
+select{margin-top:0.25rem;padding:0.3rem;border:1px solid #ccc;border-radius:4px;}
+.status{font-weight:bold;margin-bottom:0.5rem;}
+.container{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start;}
+.sidebar{display:flex;flex-direction:column;min-width:220px;max-width:260px;background:#fff;padding:1rem;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.1);}
+.moves{max-height:300px;overflow-y:auto;padding-left:1rem;margin:0;}
+.moves li{line-height:1.4;}
+.timer{font-weight:600;margin:0.5rem 0;}
+.timer span{min-width:60px;display:inline-block;}
+.indicator{display:inline-block;width:10px;height:10px;border-radius:50%;background:#bbb;margin-right:6px;vertical-align:middle;}
+.indicator.active{background:#38b000;}
+.countdown{margin-left:4px;font-weight:500;}
+@media (max-width:600px){
+  .sidebar{order:-1;width:100%;flex-direction:row;flex-wrap:wrap;justify-content:space-between;}
+  .buttons button{width:auto;flex:1 1 auto;}
+}
+
+.square.selected {
+  outline: 2px solid #ff0;
+}
+.square.legal::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.3);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}

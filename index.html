@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>Chess PWA</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="description" content="Offline chess in the browser"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="manifest" href="manifest.json"/>
+</head>
+<body>
+  <h1>♔ Zero-Backend Chess</h1>
+  <div class="container">
+    <div id="board"></div>
+    <aside class="sidebar">
+      <div id="status" class="status">White to move</div>
+      <label id="modeWrapper">Game Mode:
+        <select id="mode">
+          <option value="ai" selected>Play with AI</option>
+          <option value="friend">Play with Friend</option>
+        </select>
+      </label>
+      <label id="colorWrapper">Color:
+        <select id="color">
+          <option value="w" selected>White</option>
+          <option value="b">Black</option>
+        </select>
+      </label>
+      <label id="difficultyWrapper">AI Difficulty:
+        <select id="depth">
+          <option value="2">Easy</option>
+          <option value="3" selected>Medium</option>
+          <option value="4">Hard</option>
+        </select>
+      </label>
+      <div id="aiTimerWrapper" style="display:none">
+        <label>Move Time (s): <input type="number" id="moveTime" min="1" max="60" value="30"/></label>
+        <label>Max Game (min): <input type="number" id="aiMaxGameMin" min="1" max="180" value="30"/></label>
+      </div>
+      <div id="friendTimerWrapper" style="display:none">
+        <label><input type="checkbox" id="enableTimer"/> Enable Timer</label>
+        <div id="friendTimerSettings" style="display:none">
+          <label>Move Time (s): <input type="number" id="friendMoveTime" min="1" max="60" value="30"/></label>
+          <label>Max Game (min): <input type="number" id="maxGameMin" min="1" max="180" value="30"/></label>
+        </div>
+      </div>
+      <div class="buttons">
+        <button id="start">Start Game</button>
+        <button id="restart" style="display:none">Start New Game</button>
+        <button id="end" style="display:none">End Game</button>
+        <button id="undo" style="display:none">Undo</button>
+      </div>
+      <div id="timerDisplay" class="timer" style="display:none">
+        <div class="clock-row"><span class="indicator" id="whiteIndicator"></span> White: <span id="whiteClock">0:00</span> <span id="whiteCountdown" class="countdown"></span></div>
+        <div class="clock-row"><span class="indicator" id="blackIndicator"></span> Black: <span id="blackClock">0:00</span> <span id="blackCountdown" class="countdown"></span></div>
+      </div>
+      <div id="movesSection" style="display:none">
+        <h3>Moves</h3>
+        <ol id="moves" class="moves"></ol>
+      </div>
+    </aside>
+  </div>
+  <script type="module" src="main.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+    }
+  </script>
+</body>
+</html>
